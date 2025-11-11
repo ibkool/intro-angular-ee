@@ -1,0 +1,107 @@
+.defer-demo {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  background: black;
+  border: 2px solid white;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  align-self: flex-start;
+}
+
+button:hover {
+  background: #333;
+}
+
+.deferred-content {
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  background-color: #f9fafb;
+  margin-top: 16px;
+}
+
+.deferred-content h3 {
+  margin-top: 0;
+  color: #1f2937;
+}
+
+.deferred-content.immediate {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.deferred-content.hover {
+  border-color: #10b981;
+  background-color: lightgreen;
+}
+
+.deferred-content.timer {
+  border-color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+.deferred-content.idle {
+  border-color: #8b5cf6;
+  background-color: #f5f3ff;
+}
+
+.deferred-content.interaction {
+  border-color: #10b981;
+  background-color: #d1fae5;
+}
+
+.placeholder {
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px dashed #d1d5db;
+  background-color: #f9fafb;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.loading {
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #3b82f6;
+  background-color: #eff6ff;
+  color: #1e40af;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.trigger-area {
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  background-color: #f3f4f6;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-top: 16px;
+}
+
+.trigger-area:hover {
+  background-color: #e5e7eb;
+  border-color: #10b981;
+}
+
+.trigger-area:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  background-color: #e5e7eb;
+}
+
+.trigger-area:active {
+  transform: scale(0.98);
+}

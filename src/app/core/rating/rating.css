@@ -1,0 +1,17 @@
+.rating-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.stars-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating-display {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 8px;
+}

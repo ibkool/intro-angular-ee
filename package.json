@@ -1,5 +1,5 @@
 {
-  "name": "intro-angular",
+  "name": "ssr-app",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:intro-angular": "node dist/intro-angular/server/server.mjs"
+    "serve:ssr:ssr-app": "node dist/ssr-app/server/server.mjs",
+    "format": "prettier --write \"src/**/*.{ts,html,css,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,html,css,json}\""
   },
   "prettier": {
     "printWidth": 100,
@@ -48,6 +50,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "prettier": "^3.3.3",
     "typescript": "~5.9.2"
   }
 }

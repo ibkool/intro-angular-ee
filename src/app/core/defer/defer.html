@@ -1,0 +1,47 @@
+<h2>Angular Defer</h2>
+<p>
+  Defer te permite cargar de forma diferida partes de tu plantilla. Pasa el mouse o haz clic en el
+  botón de abajo para verlo en acción:
+</p>
+
+<div class="defer-demo">
+  <button [disabled]="showDeferred" (click)="showDeferred = true">Cargar Contenido Diferido</button>
+
+  @if (showDeferred) {
+    @defer (on immediate) {
+      <div class="deferred-content immediate">
+        <h3>Diferir Inmediatamente</h3>
+        <p>Este contenido se carga inmediatamente cuando se cumple la condición.</p>
+      </div>
+    }
+
+    @defer (on timer(2s)) {
+      <div class="deferred-content timer">
+        <h3>Diferir con Temporizador (2 segundos)</h3>
+        <p>Este contenido se carga después de 2 segundos.</p>
+      </div>
+    } @placeholder {
+      <div class="placeholder">Esperando 2 segundos...</div>
+    }
+
+    @defer (on interaction(interactionTrigger)) {
+      <div class="deferred-content interaction">
+        <h3>Diferir por Interacción</h3>
+        <p>
+          Este contenido se carga al hacer clic, tocar o interactuar con el teclado (Enter/Espacio).
+          ¡Funciona con cualquier interacción!
+        </p>
+      </div>
+    } @placeholder {
+      <div class="placeholder">
+        <p>Haz clic, toca o presiona Enter/Espacio aquí para cargar el contenido</p>
+      </div>
+    } @loading {
+      <div class="loading">Cargando...</div>
+    }
+
+    <div #interactionTrigger class="trigger-area" tabindex="0">
+      <p>Haz clic o interactúa con esta área</p>
+    </div>
+  }
+</div>

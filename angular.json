@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "intro-angular": {
+    "ssr-app": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -58,10 +58,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "intro-angular:build:production"
+              "buildTarget": "ssr-app:build:production"
             },
             "development": {
-              "buildTarget": "intro-angular:build:development"
+              "buildTarget": "ssr-app:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -86,5 +86,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "c4edd04d-0675-4e5d-882f-00d3b09edc99"
   }
 }
