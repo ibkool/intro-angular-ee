@@ -6,9 +6,9 @@ import { Component, signal, computed } from '@angular/core';
   imports: [],
   template: `
     <h2>Signals</h2>
-    <p>Número: {{ number() }}</p>
-    <p>Es par: {{ isEven() }}</p>
-    <button (click)="randomNumber()">Número aleatorio</button>
+    <p>Número:</p>
+    <p>Es par:</p>
+    <button>Número aleatorio</button>
   `,
   styles: `
     p {
@@ -23,12 +23,4 @@ import { Component, signal, computed } from '@angular/core';
     }
   `,
 })
-export class SignalsComponent {
-  number = signal(0);
-
-  isEven = computed(() => this.number() % 2 === 0);
-
-  randomNumber() {
-    this.number.set(Math.floor(Math.random() * 100));
-  }
-}
+export class SignalsComponent {}

@@ -8,9 +8,8 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
 })
 export class App {
-  userRating = 3;
-
-  ratingChange(newRating: number) {
-    this.userRating = newRating;
-  }
+  // userRating = 3;
+  // ratingChange(newRating: number) {
+  //   this.userRating = newRating;
+  // }
 }

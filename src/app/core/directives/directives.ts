@@ -9,10 +9,10 @@ import { HighlightDirective } from './highlight.directive';
     <h2>Directives</h2>
     <p>Hover over the elements below to see the highlight directive in action:</p>
     <div class="directives-examples">
-      <p appHighlight>Hover me (default yellow)</p>
-      <p appHighlight [highlightColor]="'lightblue'">Hover me (light blue)</p>
-      <p appHighlight [highlightColor]="'lightgreen'">Hover me (light green)</p>
-      <p appHighlight [highlightColor]="'#ffb3ba'">Hover me (pink)</p>
+      <p>Hover (default)</p>
+      <p>Hover (light blue)</p>
+      <p>Hover (light green)</p>
+      <p>Hover (pink)</p>
     </div>
   `,
   styles: [

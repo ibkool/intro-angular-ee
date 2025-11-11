@@ -3,10 +3,10 @@
 <div class="pipes-container">
   <div class="pipes-section">
     <h3>Built-in Pipes</h3>
-    <p><strong>Date Pipe:</strong> {{ today | date: 'fullDate' }}</p>
-    <p><strong>Uppercase Pipe:</strong> {{ name | uppercase }}</p>
-    <p><strong>Currency Pipe:</strong> {{ price | currency: 'USD' }}</p>
-    <p><strong>Percent Pipe:</strong> {{ completion | percent: '1.0-2' }}</p>
+    <p><strong>Date Pipe:</strong> {{ today }}</p>
+    <p><strong>Uppercase Pipe:</strong> {{ name }}</p>
+    <p><strong>Currency Pipe:</strong> {{ price }}</p>
+    <p><strong>Percent Pipe:</strong> {{ completion }}</p>
   </div>
 
   <div class="pipes-section">
@@ -17,6 +17,6 @@
   <div class="pipes-section">
     <h3>Custom Pipe</h3>
     <p><strong>Original:</strong> {{ kebabName }}</p>
-    <p><strong>Reversed (custom):</strong> {{ kebabName | kebabToTitle }}</p>
+    <p><strong>Reversed (custom):</strong> {{ kebabName }}</p>
   </div>
 </div>
