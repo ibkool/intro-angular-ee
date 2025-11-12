@@ -6,8 +6,8 @@ import { Component } from '@angular/core';
   imports: [],
   template: `
     <h2>Bindings</h2>
-    <h3></h3>
-    <button>Cambiar Color</button>
+    <h3 [style.color]="color">{{ title }}</h3>
+    <button (click)="changeColor()">Cambiar Color</button>
   `,
   styles: `
     button {
@@ -16,6 +16,9 @@ import { Component } from '@angular/core';
   `,
 })
 export class BindingsComponent {
+  protected readonly title = 'Intro a Angular Enterprise';
+  protected color = '#F5276C';
+
   protected generateRandomHexColor(): string {
     return (
       '#' +
@@ -25,5 +28,7 @@ export class BindingsComponent {
     );
   }
 
-  protected changeColor() {}
+  protected changeColor() {
+    this.color = this.generateRandomHexColor();
+  }
 }

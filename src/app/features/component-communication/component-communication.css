@@ -1,0 +1,21 @@
+.communication-demo {
+  max-width: 800px;
+}
+
+h2 {
+  margin-bottom: 8px;
+  color: #1f2937;
+}
+
+.ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .ratings-grid {
+    grid-template-columns: 1fr;
+  }
+}

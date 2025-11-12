@@ -1,0 +1,23 @@
+<div class="communication-demo">
+  <h2>Component Communication</h2>
+
+  <div class="ratings-grid">
+    <app-rating
+      [rating]="serviceRating()"
+      [label]="'Service Quality'"
+      (ratingChange)="serviceRating.set($event)"
+    />
+
+    <app-rating
+      [rating]="productRating()"
+      [label]="'Product Quality'"
+      (ratingChange)="productRating.set($event)"
+    />
+
+    <app-rating
+      [rating]="overallRating()"
+      [label]="'Overall Experience'"
+      (ratingChange)="overallRating.set($event)"
+    />
+  </div>
+</div>

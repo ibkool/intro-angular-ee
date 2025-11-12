@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { HighlightDirective } from './highlight.directive';
+import { HighlightDirective } from '../../shared/ui/directives/highlight.directive';
 
 @Component({
   selector: 'app-directives',
@@ -9,10 +9,9 @@ import { HighlightDirective } from './highlight.directive';
     <h2>Directives</h2>
     <p>Hover over the elements below to see the highlight directive in action:</p>
     <div class="directives-examples">
-      <p>Hover (default)</p>
-      <p>Hover (light blue)</p>
-      <p>Hover (light green)</p>
-      <p>Hover (pink)</p>
+      <p appHighlight>Hover (default)</p>
+      <p appHighlight [highlightColor]="'lightgreen'">Hover (light green)</p>
+      <p appHighlight [highlightColor]="'#ffb3ba'">Hover (pink)</p>
     </div>
   `,
   styles: [

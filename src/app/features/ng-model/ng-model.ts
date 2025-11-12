@@ -7,9 +7,11 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
   template: `
     <h2>ngModel</h2>
-    <input type="text" />
-    <p>Nombre:</p>
+    <input type="text" [(ngModel)]="name" />
+    <p>Nombre: {{ name }}</p>
   `,
   styleUrl: './ng-model.css',
 })
-export class NgModelComponent {}
+export class NgModelComponent {
+  name = '';
+}

@@ -1,7 +1,7 @@
 // pipes-demo.component.ts
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { KebabToTitlePipe } from './kebab-to-title.pipe';
+import { KebabToTitlePipe } from '../../shared/ui/pipes/kebab-to-title.pipe';
 
 @Component({
   selector: 'app-pipes',

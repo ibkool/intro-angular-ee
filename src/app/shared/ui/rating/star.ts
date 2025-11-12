@@ -3,7 +3,7 @@ import { Component, input, output } from '@angular/core';
 @Component({
   selector: 'app-star',
   standalone: true,
-  template: ` <span class="star">★</span> `,
+  template: ` <span (click)="onClick()" [class.filled]="isFilled()" class="star">★</span> `,
   styles: [
     `
       .star {
@@ -25,5 +25,10 @@ import { Component, input, output } from '@angular/core';
   ],
 })
 export class StarComponent {
-  clickStar() {}
+  isFilled = input<boolean>(false);
+  clicked = output<void>();
+
+  onClick() {
+    this.clicked.emit();
+  }
 }
