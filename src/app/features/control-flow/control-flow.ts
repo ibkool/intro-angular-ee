@@ -48,7 +48,7 @@ import { FormsModule } from '@angular/forms';
             <span>{{ todo.title }}</span>
 
             @if (todo.done) {
-              <span class="badge">✔ Done</span>
+              <span class="badge">Done</span>
             }
           </li>
         }

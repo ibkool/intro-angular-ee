@@ -1,40 +1,22 @@
 <div class="login-container">
   <div class="login-card">
     <div class="login-header">
-      <h1>Login</h1>
+      <h1>Explorador de Transacciones</h1>
     </div>
-    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+    <form class="login-form">
       <div class="form-group">
         <label for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          [(ngModel)]="email"
-          name="email"
-          required
-          class="form-input"
-          [class.error]="error && !email"
-        />
+        <input id="email" type="email" name="email" required class="form-input" />
       </div>
 
       <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          [(ngModel)]="password"
-          name="password"
-          required
-          class="form-input"
-          [class.error]="error && !password"
-        />
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" name="password" required class="form-input" />
       </div>
 
-      @if (error) {
-        <div class="error-message">{{ error }}</div>
-      }
+      <!-- Error message -->
 
-      <button type="submit" [disabled]="!loginForm.valid" class="login-button">Login</button>
+      <button type="submit" class="login-button">Iniciar Sesión</button>
     </form>
   </div>
 </div>

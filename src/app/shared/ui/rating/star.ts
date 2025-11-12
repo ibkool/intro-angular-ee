@@ -3,7 +3,7 @@ import { Component, input, output } from '@angular/core';
 @Component({
   selector: 'app-star',
   standalone: true,
-  template: ` <span (click)="onClick()" [class.filled]="isFilled()" class="star">★</span> `,
+  template: ` <span (click)="onClick()" [class.filled]="isFilled()" class="star">*</span> `,
   styles: [
     `
       .star {

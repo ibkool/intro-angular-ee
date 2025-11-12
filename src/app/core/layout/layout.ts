@@ -9,6 +9,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
+import { MENU_ITEMS } from '../models/constants';
 
 @Component({
   selector: 'app-layout',
@@ -30,33 +31,9 @@ import { AuthService } from '../auth/auth.service';
   styleUrl: './layout.css',
 })
 export class LayoutComponent {
-  private authService = inject(AuthService);
-  private router = inject(Router);
-
-  opened = true;
-  user = this.authService.user;
-
-  menuItems = [
-    { path: '/bindings', label: 'Bindings', icon: 'code' },
-    { path: '/ng-model', label: 'ngModel', icon: 'input' },
-    { path: '/signals', label: 'Signals', icon: 'signal_cellular_alt' },
-    { path: '/control-flow', label: 'Control Flow', icon: 'call_split' },
-    {
-      path: '/component-communication',
-      label: 'Component Communication',
-      icon: 'share',
-    },
-    { path: '/pipes', label: 'Pipes', icon: 'transform' },
-    { path: '/directives', label: 'Directives', icon: 'settings' },
-    { path: '/defer', label: 'Defer', icon: 'schedule' },
-  ];
-
-  toggleSidenav() {
-    this.opened = !this.opened;
-  }
-
-  logout() {
-    this.authService.logout();
-    this.router.navigate(['/login']);
-  }
+  // DI (Dependency Injection)
+  // Variables
+  // Constant - Menu items
+  // Toggle sidenav
+  // Logout - Clear the token and user and navigate to login
 }

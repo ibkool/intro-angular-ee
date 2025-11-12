@@ -10,44 +10,16 @@ export interface User {
   providedIn: 'root',
 })
 export class UserService {
-  private readonly USER_KEY = 'user_data';
+  // User key
 
-  private _user = signal<User | null>(null);
+  // Signal for the user
 
-  readonly user = this._user.asReadonly();
+  // Constructor - load user from storage on initialization
+  constructor() {}
 
-  constructor() {
-    // Load user data from localStorage on initialization
-    const userData = this.loadUserFromStorage();
-    if (userData) {
-      this._user.set(userData);
-    }
-  }
+  // Set user
 
-  setUser(user: User): void {
-    this._user.set(user);
-    this.saveUserToStorage(user);
-  }
+  // Clear user
 
-  clearUser(): void {
-    this._user.set(null);
-    localStorage.removeItem(this.USER_KEY);
-  }
-
-  private loadUserFromStorage(): User | null {
-    const userData = localStorage.getItem(this.USER_KEY);
-    if (userData) {
-      try {
-        return JSON.parse(userData);
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  }
-
-  private saveUserToStorage(user: User): void {
-    localStorage.setItem(this.USER_KEY, JSON.stringify(user));
-  }
+  // Private methods - load user from storage and save user to storage
 }
-

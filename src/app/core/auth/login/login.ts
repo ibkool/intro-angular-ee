@@ -11,25 +11,9 @@ import { AuthService } from '../auth.service';
   styleUrl: './login.css',
 })
 export class LoginComponent {
-  private authService = inject(AuthService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+  // DI (Dependency Injection)
 
-  email = '';
-  password = '';
-  error = '';
+  // Variables
 
-  onSubmit() {
-    this.error = '';
-    this.authService.login(this.email, this.password).subscribe({
-      next: () => {
-        // Get return URL from query params or default to '/'
-        const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
-        this.router.navigate([returnUrl]);
-      },
-      error: () => {
-        this.error = 'Invalid email or password';
-      },
-    });
-  }
+  login() {}
 }
