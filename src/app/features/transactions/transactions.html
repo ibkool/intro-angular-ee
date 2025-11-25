@@ -1,0 +1,67 @@
+<div class="transactions-container">
+  <div class="header-section">
+    <h2>Transactions</h2>
+    <div class="search-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search transactions..."
+        [ngModel]="vm().searchTerm"
+        (ngModelChange)="facade.setSearchTerm($event)"
+      />
+    </div>
+  </div>
+
+  @if (vm().isLoading) {
+    <div class="loading">Loading transactions...</div>
+  } @else if (vm().error) {
+    <div class="error">
+      <p>Error loading transactions: {{ vm().error }}</p>
+      <button (click)="facade.loadTransactions()">Retry</button>
+    </div>
+  } @else if (vm().filteredTransactions.length === 0) {
+    <div class="empty">
+      @if (vm().searchTerm) {
+        No transactions found matching "{{ vm().searchTerm }}".
+      } @else {
+        No transactions found.
+      }
+    </div>
+  } @else {
+    <table class="transactions-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (transaction of vm().filteredTransactions; track transaction.id) {
+          <tr [routerLink]="['/transactions', transaction.id]" class="clickable-row">
+            <td>{{ transaction.id }}</td>
+            <td>{{ transaction.description }}</td>
+            <td
+              [class.income]="transaction.type === 'income'"
+              [class.expense]="transaction.type === 'expense'"
+            >
+              {{ transaction.type === 'income' ? '+' : '-' }}${{
+                transaction.amount | number: '1.2-2'
+              }}
+            </td>
+            <td>
+              <span [class]="'badge badge-' + transaction.type">
+                {{ transaction.type }}
+              </span>
+            </td>
+            <td>{{ transaction.category || 'N/A' }}</td>
+            <td>{{ transaction.date | date: 'short' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

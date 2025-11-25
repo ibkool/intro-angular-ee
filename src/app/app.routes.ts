@@ -15,13 +15,8 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'transactions',
         pathMatch: 'full',
-      },
-      {
-        path: 'dashboard',
-        loadComponent: () =>
-          import('./features/dashboard/dashboard').then((m) => m.DashboardComponent),
       },
       {
         path: 'bindings',
@@ -60,6 +55,18 @@ export const routes: Routes = [
       {
         path: 'defer',
         loadComponent: () => import('./features/defer/defer').then((m) => m.DeferComponent),
+      },
+      {
+        path: 'transactions',
+        loadComponent: () =>
+          import('./features/transactions/transactions').then((m) => m.TransactionsComponent),
+      },
+      {
+        path: 'transactions/:id',
+        loadComponent: () =>
+          import('./features/transactions/transaction-detail').then(
+            (m) => m.TransactionDetailComponent,
+          ),
       },
     ],
   },
