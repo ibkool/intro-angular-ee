@@ -1,48 +1,77 @@
 import { Routes } from '@angular/router';
-import { BindingsComponent } from './core/bindings/bindings';
-import { NgModelComponent } from './core/ng-model/ng-model';
-import { SignalsComponent } from './core/signals/signals';
-import { ControlFlowComponent } from './core/control-flow/control-flow';
-import { RatingComponent } from './core/rating/rating';
-import { PipesComponent } from './core/pipes/pipes';
-import { DeferComponent } from './core/defer/defer';
+import { LayoutComponent } from './core/layout/layout';
+import { LoginComponent } from './core/auth/login/login';
+import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
-    path: 'bindings',
-    component: BindingsComponent,
-  },
-  {
-    path: 'ng-model',
-    component: NgModelComponent,
-  },
-  {
-    path: 'signals',
-    component: SignalsComponent,
-  },
-  {
-    path: 'control-flow',
-    component: ControlFlowComponent,
-  },
-  {
-    path: 'component-communication',
-    component: RatingComponent,
-  },
-  {
-    path: 'pipes',
-    component: PipesComponent,
-  },
-  {
-    path: 'directives',
-    loadComponent: () => import('./core/directives/directives').then((m) => m.DirectivesComponent),
-  },
-  {
-    path: 'defer',
-    component: DeferComponent,
+    path: 'login',
+    component: LoginComponent,
   },
   {
     path: '',
-    redirectTo: '/bindings',
-    pathMatch: 'full',
+    component: LayoutComponent,
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        redirectTo: 'transactions',
+        pathMatch: 'full',
+      },
+      {
+        path: 'bindings',
+        loadComponent: () =>
+          import('./features/bindings/bindings').then((m) => m.BindingsComponent),
+      },
+      {
+        path: 'ng-model',
+        loadComponent: () => import('./features/ng-model/ng-model').then((m) => m.NgModelComponent),
+      },
+      {
+        path: 'signals',
+        loadComponent: () => import('./features/signals/signals').then((m) => m.SignalsComponent),
+      },
+      {
+        path: 'control-flow',
+        loadComponent: () =>
+          import('./features/control-flow/control-flow').then((m) => m.ControlFlowComponent),
+      },
+      {
+        path: 'component-communication',
+        loadComponent: () =>
+          import('./features/component-communication/component-communication').then(
+            (m) => m.ComponentCommunicationComponent,
+          ),
+      },
+      {
+        path: 'pipes',
+        loadComponent: () => import('./features/pipes/pipes').then((m) => m.PipesComponent),
+      },
+      {
+        path: 'directives',
+        loadComponent: () =>
+          import('./features/directives/directives').then((m) => m.DirectivesComponent),
+      },
+      {
+        path: 'defer',
+        loadComponent: () => import('./features/defer/defer').then((m) => m.DeferComponent),
+      },
+      {
+        path: 'transactions',
+        loadComponent: () =>
+          import('./features/transactions/transactions').then((m) => m.TransactionsComponent),
+      },
+      {
+        path: 'transactions/:id',
+        loadComponent: () =>
+          import('./features/transactions/transaction-detail').then(
+            (m) => m.TransactionDetailComponent,
+          ),
+      },
+    ],
+  },
+  {
+    path: '**',
+    redirectTo: 'login',
   },
 ];

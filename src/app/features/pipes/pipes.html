@@ -1,0 +1,26 @@
+<h2>Angular Pipes</h2>
+
+<div class="pipes-container">
+  <div class="pipes-section">
+    <h3>Built-in Pipes</h3>
+    <p><strong>Date Pipe:</strong> {{ today | date }}</p>
+    <p><strong>Date (formatted):</strong> {{ today | date: 'fullDate' }}</p>
+    <p><strong>Uppercase Pipe:</strong> {{ name | uppercase }}</p>
+    <p><strong>Lowercase Pipe:</strong> {{ name | lowercase }}</p>
+    <p><strong>Currency Pipe:</strong> {{ price | currency }}</p>
+    <p><strong>Currency (EUR):</strong> {{ price | currency: 'EUR' }}</p>
+    <p><strong>Percent Pipe:</strong> {{ completion | percent }}</p>
+    <p><strong>Decimal Pipe:</strong> {{ price | number: '1.2-2' }}</p>
+  </div>
+
+  <div class="pipes-section">
+    <h3>Async Pipe</h3>
+    <p><strong>Promise Result:</strong> {{ asyncMessage | async }}</p>
+  </div>
+
+  <div class="pipes-section">
+    <h3>Custom Pipe</h3>
+    <p><strong>Original:</strong> {{ kebabName }}</p>
+    <p><strong>Kebab to Title:</strong> {{ kebabName | kebabToTitle }}</p>
+  </div>
+</div>

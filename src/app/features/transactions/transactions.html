@@ -1,0 +1,50 @@
+<div class="transactions-container">
+  <div class="header-section">
+    <h2>Transactions</h2>
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search transactions..." />
+    </div>
+  </div>
+
+  <!-- IF -->
+  <div class="loading">Loading transactions...</div>
+  <!-- ERROR -->
+  <div class="error">
+    <p>Error loading transactions:</p>
+    <!-- Reload transactions  -->
+    <button>Retry</button>
+  </div>
+  <!-- No Transactions -->
+  <div class="empty">No transactions found matching "". No transactions found.</div>
+  <!-- Transactions -->
+  <table class="transactions-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Iterate Transactions -->
+      <tr class="clickable-row">
+        <td>ID</td>
+        <td>Desc</td>
+        <td
+          [class.income]="transaction.type === 'income'"
+          [class.expense]="transaction.type === 'expense'"
+        >
+          TYPE
+        </td>
+        <td>
+          <span> badge type </span>
+        </td>
+        <td>category</td>
+        <td>date</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
